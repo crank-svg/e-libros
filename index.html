@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://e-libro.org/">
   <meta property="og:image" content="https://e-libro.org/ORG.jpg">
 
-  <style>
+ <style>
     :root {
       --bg-white: #ffffff;
       --bg-grid: rgba(24, 24, 27, 0.055);
@@ -60,12 +60,13 @@
       padding: 28px 24px 64px;
     }
 
-    /* Encabezado superior con título */
+    /* Encabezado superior con título y botones de acción */
     .site-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
       padding-bottom: 24px;
       border-bottom: 2px solid var(--ink);
     }
@@ -80,15 +81,46 @@
       color: var(--scarlet);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-manuscritos {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-manuscritos:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
     .brand-tag {
       font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       padding: 6px 10px;
       border: 1.5px solid var(--ink);
       background: var(--surface);
       color: var(--ink);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .brand-tag:hover {
+      background: var(--scarlet-soft);
     }
 
     /* Franja principal con botones izquierdo y derecho */
@@ -243,7 +275,11 @@
   <div class="container">
     <header class="site-header">
       <h1 class="brand-title">E-LIBRO.ORG</h1>
-      <span class="brand-tag">Diseño de e-books</span>
+
+      <div class="header-actions">
+        <a href="#contacto" class="btn-manuscritos">envío de manuscritos</a>
+        <a href="#servicios" class="brand-tag">diseño de e-books</a>
+      </div>
     </header>
 
     <main>
