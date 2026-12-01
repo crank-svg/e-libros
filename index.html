@@ -19,12 +19,14 @@
 
   <style>
     :root {
-      --bg-scarlet: #e8381b;      /* Naranja mecánico vibrante con matiz escarlata */
-      --bg-grid: rgba(18, 16, 15, 0.11);
-      --ink: #12100f;
-      --ink-soft: #26211e;
-      --surface-light: #fff7f4;
-      --accent-gold: #ffd400;
+      --bg-white: #ffffff;
+      --bg-grid: rgba(24, 24, 27, 0.055);
+      --surface: #fafafa;
+      --ink: #141416;
+      --ink-soft: #4b4b52;
+      --scarlet: #c8321b;        /* Rojo escarlata controlado para acentos */
+      --scarlet-soft: #fff3f0;
+      --cobalt: #2346a8;         /* Azul cobalto equilibrado para contraste */
       --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
       --font-mono: "Roboto Mono", ui-monospace, monospace;
     }
@@ -38,8 +40,8 @@
     body {
       font-family: var(--font-sans);
       color: var(--ink);
-      background-color: var(--bg-scarlet);
-      /* Retícula técnica sutil tipo maquetación digital */
+      background-color: var(--bg-white);
+      /* Retícula muy sutil sobre fondo blanco para lectura cómoda */
       background-image:
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
@@ -75,6 +77,7 @@
       letter-spacing: -0.02em;
       text-transform: uppercase;
       line-height: 1;
+      color: var(--scarlet);
     }
 
     .brand-tag {
@@ -84,7 +87,8 @@
       letter-spacing: 0.08em;
       padding: 6px 10px;
       border: 1.5px solid var(--ink);
-      background: var(--surface-light);
+      background: var(--surface);
+      color: var(--ink);
     }
 
     /* Franja principal con botones izquierdo y derecho */
@@ -103,20 +107,20 @@
       align-items: center;
       gap: 12px;
       background: var(--ink);
-      color: var(--surface-light);
+      color: #ffffff;
       font-family: var(--font-sans);
       font-size: clamp(0.95rem, 1.5vw, 1.1rem);
       font-weight: 700;
       padding: 16px 24px;
       border: 2px solid var(--ink);
       border-radius: 4px;
-      box-shadow: 5px 5px 0 var(--surface-light);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+      box-shadow: 5px 5px 0 var(--scarlet);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
     .btn-digital-paper:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--accent-gold);
+      box-shadow: 7px 7px 0 var(--cobalt);
       background: #000000;
     }
 
@@ -124,8 +128,8 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
-      color: var(--accent-gold);
-      border-left: 1px solid rgba(255, 247, 244, 0.28);
+      color: #ff9e8c;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
       padding-left: 12px;
       text-transform: uppercase;
     }
@@ -135,8 +139,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-light);
-      color: var(--ink);
+      background: var(--scarlet);
+      color: #ffffff;
       font-family: var(--font-mono);
       font-size: 0.92rem;
       font-weight: 700;
@@ -149,30 +153,47 @@
     }
 
     .btn-contacto:hover {
-      background: var(--accent-gold);
+      background: var(--cobalt);
       transform: translate(-1px, -1px);
     }
 
-    /* Bloque editorial ligero para diseño de e-books */
+    /* Tarjetas de servicios con acentos de color */
     .services-strip {
       margin-top: 44px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .service-card {
-      background: var(--surface-light);
-      border: 2px solid var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-top: 4px solid var(--scarlet);
       padding: 20px;
+    }
+
+    .service-card:nth-child(2) {
+      border-top-color: var(--cobalt);
+    }
+
+    .service-card:nth-child(3) {
+      border-top-color: var(--ink);
     }
 
     .service-num {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--bg-scarlet);
+      color: var(--scarlet);
       margin-bottom: 8px;
+    }
+
+    .service-card:nth-child(2) .service-num {
+      color: var(--cobalt);
+    }
+
+    .service-card:nth-child(3) .service-num {
+      color: var(--ink);
     }
 
     .service-title {
@@ -185,15 +206,15 @@
     .service-desc {
       font-size: 0.9rem;
       color: var(--ink-soft);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Sección de contacto al final */
+    /* Sección de contacto */
     .contact-box {
       margin-top: 40px;
       padding: 24px;
-      border: 2px solid var(--ink);
-      background: rgba(255, 247, 244, 0.92);
+      border: 1.5px solid var(--ink);
+      background: var(--scarlet-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -204,6 +225,11 @@
     .contact-box p {
       font-family: var(--font-mono);
       font-size: 0.88rem;
+    }
+
+    .contact-label {
+      color: var(--scarlet);
+      font-weight: 700;
     }
 
     @media (max-width: 640px) {
@@ -254,12 +280,13 @@
       </section>
 
       <section id="contacto" class="contact-box" aria-label="Contacto">
-        <p><strong>CONTACTO //</strong> hola@e-libro.org — Cuéntanos sobre tu manuscrito o catálogo.</p>
+        <p><span class="contact-label">CONTACTO //</span> hola@e-libro.org — Cuéntanos sobre tu manuscrito o catálogo.</p>
         <a href="mailto:hola@e-libro.org" class="btn-contacto">ESCRIBIR AHORA</a>
       </section>
     </main>
   </div>
 </body>
+
 
 
 
