@@ -17,7 +17,305 @@
   <meta property="og:url" content="https://e-libro.org/">
   <meta property="og:image" content="https://e-libro.org/ORG.jpg">
 
+<style>
+    :root {
+      --top-bg: #ffdf00;       /* Amarillo vibrante moderno */
+      --nav-bg: #0a0a0a;       /* Negro puro para el menú */
+      --banner-bg: #3b28cc;    /* Azul eléctrico / índigo frío que contrasta con amarillo y negro */
+      --banner-cut: #00f0b5;   /* Detalle geométrico cian-menta */
+      --ink: #0a0a0a;
+      --surface: #f4f4f6;
+      --border: #0a0a0a;
+      --accent: #0a0a0a;
+      --radius-pill: 999px;
+      --font-display: "Courier New", Courier, monospace;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #ffffff;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Sección superior amarilla */
+    .top-wrapper {
+      background: var(--top-bg);
+    }
+
+    .top-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 380px;
+      max-width: 680px;
+    }
+
+    .pill-input {
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.875rem;
+    }
+
+    .pill-input input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+    }
+
+    .pill-input input::placeholder {
+      color: #333333;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .newsletter-btn {
+      background: var(--accent);
+      color: var(--top-bg);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Barra de navegación negra */
+    .nav-bar {
+      background: var(--nav-bg);
+      color: #ffffff;
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--top-bg);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-item {
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--top-bg);
+    }
+
+    /* Franja inferior en tono frío (índigo eléctrico + acento menta) */
+    .hero-strip {
+      background: var(--banner-bg);
+      height: 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-strip::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 6%;
+      width: 140px;
+      height: 100%;
+      background: var(--banner-cut);
+      transform: skewX(38deg);
+    }
+
+    /* Panel desplegable */
+    .drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 2px solid var(--nav-bg);
+      padding: 16px 24px;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-wrapper">
+      <div class="top-bar">
+        <a href="#" class="logo">E-LIBRO.ORG</a>
+
+        <form class="search-group" role="search" onsubmit="event.preventDefault();">
+          <label class="pill-input">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" placeholder="Buscar e-books en el catálogo" aria-label="Buscar e-books en el catálogo" />
+          </label>
+
+          <label class="pill-input">
+            <span aria-hidden="true">⚡</span>
+            <input type="search" placeholder="Buscar fragmentos o hipertextos" aria-label="Buscar fragmentos o hipertextos" />
+          </label>
+        </form>
+
+        <div class="top-actions">
+          <a href="#" class="social-btn" aria-label="X">X</a>
+          <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+          <a href="#" class="social-btn" aria-label="YouTube">yt</a>
+          <a href="#" class="social-btn" aria-label="RSS">rss</a>
+          <button type="button" class="newsletter-btn">✉ Boletín Digital</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <button type="button" class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="megaDrawer">
+          <span aria-hidden="true">☰</span>
+          <span>Índice</span>
+        </button>
+
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" class="nav-link">Narrativa posmoderna ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Hiperficción y código ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Ciberpunk y especulación ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Teoría crítica y medios ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Poesía electrónica ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Manifiestos y fanzines ⌄</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Archivo abierto ⌄</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="drawer" id="megaDrawer">
+      <div class="drawer-inner">
+        <a href="#">Lanzamientos EPUB / PDF</a>
+        <a href="#">Ediciones experimentales</a>
+        <a href="#">Autores contemporáneos</a>
+        <a href="#">Lectura libre (Creative Commons)</a>
+        <a href="#">Sobre E-LIBRO.ORG</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-strip" aria-label="Banner destacado"></section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("megaDrawer");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = drawer.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
 
 
 
