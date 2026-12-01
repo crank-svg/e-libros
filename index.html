@@ -22,17 +22,14 @@
 
 <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-grid: rgba(24, 24, 27, 0.055);
-      --surface: #fafafa;
-      --ink: #141416;
-      --ink-soft: #4b4b52;
-      --green: #169c46;          /* Verde vibrante equilibrado para acentos */
-      --green-dark: #117a36;
-      --green-soft: #effaf3;
-      --cobalt: #2346a8;         /* Azul cobalto de apoyo para contraste */
-      --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
-      --font-mono: "Roboto Mono", ui-monospace, monospace;
+      --bg: #ffffff;
+      --paper: #f7f8f7;
+      --ink: #141715;
+      --muted: #525b56;
+      --green: #149443;
+      --line: #d5dcd8;
+      --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -42,15 +39,10 @@
     }
 
     body {
-      font-family: var(--font-sans);
+      font-family: var(--sans);
+      background: var(--bg);
       color: var(--ink);
-      background-color: var(--bg-white);
-      /* Retícula muy sutil sobre fondo blanco para lectura cómoda */
-      background-image:
-        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 32px 32px;
-      min-height: 100vh;
+      line-height: 1.5;
     }
 
     a {
@@ -58,290 +50,356 @@
       text-decoration: none;
     }
 
-    .container {
-      max-width: 1200px;
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 0 20px;
     }
 
-    /* Encabezado superior con título e ícono a la izquierda */
-    .site-header {
+    /* Cabecera compacta */
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+
+    .head-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 24px;
-      border-bottom: 2px solid var(--ink);
     }
 
-    .brand-group {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-family: var(--font-mono);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--green-dark);
     }
 
-    .header-actions {
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .head-nav {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.8rem;
     }
 
-    .btn-manuscritos {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
-      border: 1.5px solid var(--ink);
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      font-weight: 600;
+    }
+
+    .btn-dark {
       background: var(--ink);
       color: #ffffff;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
-    .btn-manuscritos:hover {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
-    }
-
-    .brand-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 6px 10px;
-      border: 1.5px solid var(--ink);
-      background: var(--surface);
-      color: var(--ink);
-      transition: background-color 0.14s ease;
-    }
-
-    .brand-tag:hover {
-      background: var(--green-soft);
-    }
-
-    /* Franja principal con botones izquierdo y derecho */
-    .hero-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 32px;
-    }
-
-    /* Botón negro izquierdo: Llevamos tus palabras al papel digital */
-    .btn-digital-paper {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--ink);
-      color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-      font-weight: 700;
-      padding: 16px 24px;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      box-shadow: 5px 5px 0 var(--green);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
-    }
-
-    .btn-digital-paper:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--cobalt);
-      background: #000000;
-    }
-
-    .btn-digital-paper .spec {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #7ee8a2;
-      border-left: 1px solid rgba(255, 255, 255, 0.25);
-      padding-left: 12px;
-      text-transform: uppercase;
-    }
-
-    /* Botón derecho: CONTACTO */
-    .btn-contacto {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .btn-green {
       background: var(--green);
+      border-color: var(--green);
       color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 15px 22px;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      box-shadow: 4px 4px 0 var(--ink);
-      transition: transform 0.14s ease, background-color 0.14s ease;
     }
 
-    .btn-contacto:hover {
-      background: var(--cobalt);
-      transform: translate(-1px, -1px);
+    /* Portada editorial ligera */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    /* Tarjetas de servicios con acentos de color */
-    .services-strip {
-      margin-top: 44px;
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      max-width: 22ch;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 0.98rem;
+    }
+
+    /* Secciones */
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green);
+    }
+
+    .sec-head span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Géneros contemporáneos */
+    .genres {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .genre {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 14px;
+    }
+
+    .genre strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .genre small {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Catálogo y muestra de maquetación */
+    .catalogue-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .book {
+      border: 1px solid var(--line);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .book-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+
+    .book h3 {
+      font-size: 1.05rem;
+    }
+
+    .book p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .book-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Servicios de diseño de e-books */
+    .services {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
 
-    .service-card {
-      background: var(--surface);
-      border: 1.5px solid var(--ink);
-      border-top: 4px solid var(--green);
-      padding: 20px;
+    .service {
+      border-left: 3px solid var(--green);
+      padding: 4px 0 4px 14px;
     }
 
-    .service-card:nth-child(2) {
-      border-top-color: var(--cobalt);
+    .service h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
     }
 
-    .service-card:nth-child(3) {
-      border-top-color: var(--ink);
+    .service p {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    .service-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 8px;
-    }
-
-    .service-card:nth-child(2) .service-num {
-      color: var(--cobalt);
-    }
-
-    .service-card:nth-child(3) .service-num {
-      color: var(--ink);
-    }
-
-    .service-title {
-      font-family: var(--font-sans);
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .service-desc {
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    /* Sección de contacto */
-    .contact-box {
-      margin-top: 40px;
-      padding: 24px;
-      border: 1.5px solid var(--ink);
-      background: var(--green-soft);
+    footer {
+      padding: 24px 0 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-    }
-
-    .contact-box p {
-      font-family: var(--font-mono);
       font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    .contact-label {
-      color: var(--green-dark);
-      font-weight: 700;
-    }
-
-    @media (max-width: 640px) {
-      .btn-digital-paper .spec {
-        display: none;
-      }
+    footer strong {
+      color: var(--ink);
+      font-family: var(--mono);
     }
   </style>
+
+  <!-- JSON-LD útil para indexación y datos estructurados de catálogo/taller -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "E-LIBRO.ORG",
+      "description": "Catálogo posmoderno de libros electrónicos en español y estudio de diseño editorial digital.",
+      "knowsLanguage": "es"
+    }
+  </script>
 </head>
 <body>
-  <div class="container">
-    <header class="site-header">
-      <div class="brand-group">
-        <img src="https://e-libro.org/images/ORG.jpg" alt="Ícono de E-LIBRO.ORG" class="brand-icon" />
-        <h1 class="brand-title">E-LIBRO.ORG</h1>
+  <header>
+    <div class="wrap head-row">
+      <a href="#" class="brand">
+        <img src="favicon-palimpsest.png" alt="" />
+        <span>E-LIBRO.ORG</span>
+      </a>
+
+      <nav class="head-nav" aria-label="Navegación">
+        <a href="#catalogo" class="btn">Catálogo</a>
+        <a href="#envio" class="btn btn-dark">Envío de manuscritos</a>
+        <a href="#servicios" class="btn btn-green">Diseño de e-books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Llevamos tus palabras al papel digital.</h1>
+        <p>Catálogo posmoderno en español para lecturas contemporáneas y taller de diseño de e-books para autores, colectivos y sellos.</p>
       </div>
+      <a href="#contacto" class="btn btn-dark">Contacto</a>
+    </div>
 
-      <div class="header-actions">
-        <a href="#contacto" class="btn-manuscritos">envío de manuscritos</a>
-        <a href="#servicios" class="brand-tag">diseño de e-books</a>
+    <section aria-label="Géneros">
+      <div class="sec-head">
+        <h2>Géneros</h2>
+        <span>Fronteras porosas y lecturas jóvenes</span>
       </div>
-    </header>
-
-    <main>
-      <div class="hero-bar">
-        <a href="#servicios" class="btn-digital-paper">
-          <span>Llevamos tus palabras al papel digital</span>
-          <span class="spec">EPUB · MOBI · PDF</span>
-        </a>
-
-        <a href="#contacto" class="btn-contacto">
-          <span>CONTACTO</span>
-          <span aria-hidden="true">→</span>
-        </a>
+      <div class="genres">
+        <div class="genre">
+          <strong>Autoficción y diario</strong>
+          <small>Crónica íntima, memoria fragmentada y ensayo híbrido.</small>
+        </div>
+        <div class="genre">
+          <strong>Ciencia ficción y weird</strong>
+          <small>Especulación, ecología, tecnología y lo extraño.</small>
+        </div>
+        <div class="genre">
+          <strong>Fantasía y romance actual</strong>
+          <small>Narrativa urbana, oscuridad estética y vínculos.</small>
+        </div>
+        <div class="genre">
+          <strong>Hipertexto y visual</strong>
+          <small>Poesía experimental, cómic, fanzine y notas al margen.</small>
+        </div>
       </div>
+    </section>
 
-      <section id="servicios" class="services-strip" aria-label="Servicios de diseño de libros electrónicos">
-        <article class="service-card">
-          <div class="service-num">01 / MAQUETACIÓN</div>
-          <h2 class="service-title">EPUB fluido y fijo</h2>
-          <p class="service-desc">Tipografía cuidada, jerarquía clara y lectura limpia en lectores, tabletas y móviles.</p>
+    <section id="catalogo" aria-label="Catálogo">
+      <div class="sec-head">
+        <h2>Catálogo / Muestra</h2>
+        <span>Cada ficha muestra cómo se resolvió el libro</span>
+      </div>
+      <div class="catalogue-list">
+        <article class="book">
+          <div>
+            <span class="book-tag">Autoficción</span>
+            <h3>Bitácora de un servidor nocturno</h3>
+            <p>Fragmentos breves, mensajes y notas al pie hipervinculadas.</p>
+          </div>
+          <div class="book-meta">EPUB fluido · Tipografía mono + serif</div>
         </article>
 
-        <article class="service-card">
-          <div class="service-num">02 / PORTADAS</div>
-          <h2 class="service-title">Cubiertas con identidad</h2>
-          <p class="service-desc">Diseño visual pensado para destacar en miniatura y en catálogos digitales.</p>
+        <article class="book">
+          <div>
+            <span class="book-tag">Weird / Especulativo</span>
+            <h3>Atlas de ciudades sin señal</h3>
+            <p>Relatos breves con mapas vectoriales y capítulos independientes.</p>
+          </div>
+          <div class="book-meta">EPUB + PDF · Índice dinámico</div>
         </article>
 
-        <article class="service-card">
-          <div class="service-num">03 / EDICIÓN</div>
-          <h2 class="service-title">Notas, índices y enlaces</h2>
-          <p class="service-desc">Tablas de contenido navegables, notas al pie precisas y revisión de estructura.</p>
+        <article class="book">
+          <div>
+            <span class="book-tag">Poesía y visual</span>
+            <h3>Versos en margen izquierdo</h3>
+            <p>Composición cuidada para evitar cortes de verso en pantallas pequeñas.</p>
+          </div>
+          <div class="book-meta">Maquetación cuidada · Cubierta digital</div>
         </article>
-      </section>
+      </div>
+    </section>
 
-      <section id="contacto" class="contact-box" aria-label="Contacto">
-        <p><span class="contact-label">CONTACTO //</span> hola@e-libro.org — Cuéntanos sobre tu manuscrito o catálogo.</p>
-        <a href="mailto:hola@e-libro.org" class="btn-contacto">ESCRIBIR AHORA</a>
-      </section>
-    </main>
-  </div>
+    <section id="servicios" aria-label="Diseño de e-books">
+      <div class="sec-head">
+        <h2>Diseño de e-books</h2>
+        <span>Vía principal de sostenibilidad del proyecto</span>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3>Maquetación EPUB y PDF</h3>
+          <p>Estructura limpia, índices funcionales, notas al pie y compatibilidad real entre lectores.</p>
+        </div>
+        <div class="service">
+          <h3>Diseño de cubiertas</h3>
+          <p>Portadas pensadas para destacar en miniatura, tienda o edición experimental.</p>
+        </div>
+        <div class="service">
+          <h3>Ediciones híbridas</h3>
+          <p>Soluciones para poesía, ensayo visual, notas marginales y colecciones de autor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="envio" aria-label="Envío de manuscritos">
+      <div class="sec-head">
+        <h2>Envío de manuscritos</h2>
+        <span>Curaduría o encargo de diseño</span>
+      </div>
+      <p style="max-width: 60ch; color: var(--muted); font-size: 0.92rem;">
+        Recibimos propuestas para el catálogo posmoderno en español y encargos directos de diseño editorial digital. Escríbenos con una breve sinopsis, extensión aproximada y el formato que buscas.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contacto" class="wrap">
+    <div><strong>E-LIBRO.ORG</strong> — Literatura digital y diseño editorial</div>
+    <div>Contacto: <strong>hola@e-libro.org</strong></div>
+  </footer>
 </body>
 
 
