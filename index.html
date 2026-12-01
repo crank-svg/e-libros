@@ -17,19 +17,16 @@
   <meta property="og:url" content="https://e-libro.org/">
   <meta property="og:image" content="https://e-libro.org/ORG.jpg">
 
-<style>
+  <style>
     :root {
-      --top-bg: #ffdf00;       /* Amarillo vibrante moderno */
-      --nav-bg: #0a0a0a;       /* Negro puro para el menú */
-      --banner-bg: #3b28cc;    /* Azul eléctrico / índigo frío que contrasta con amarillo y negro */
-      --banner-cut: #00f0b5;   /* Detalle geométrico cian-menta */
-      --ink: #0a0a0a;
-      --surface: #f4f4f6;
-      --border: #0a0a0a;
-      --accent: #0a0a0a;
-      --radius-pill: 999px;
-      --font-display: "Courier New", Courier, monospace;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bg-scarlet: #e8381b;      /* Naranja mecánico vibrante con matiz escarlata */
+      --bg-grid: rgba(18, 16, 15, 0.11);
+      --ink: #12100f;
+      --ink-soft: #26211e;
+      --surface-light: #fff7f4;
+      --accent-gold: #ffd400;
+      --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, monospace;
     }
 
     * {
@@ -40,9 +37,14 @@
 
     body {
       font-family: var(--font-sans);
-      background: #ffffff;
       color: var(--ink);
-      line-height: 1.4;
+      background-color: var(--bg-scarlet);
+      /* Retícula técnica sutil tipo maquetación digital */
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      min-height: 100vh;
     }
 
     a {
@@ -50,20 +52,148 @@
       text-decoration: none;
     }
 
-    button, input {
-      font: inherit;
-      color: inherit;
-    }
-
-    /* Sección superior amarilla */
-    .top-wrapper {
-      background: var(--top-bg);
-    }
-
-    .top-bar {
-      max-width: 1320px;
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Encabezado superior con título */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface-light);
+    }
+
+    /* Franja principal con botones izquierdo y derecho */
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    /* Botón negro izquierdo: Llevamos tus palabras al papel digital */
+    .btn-digital-paper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ink);
+      color: var(--surface-light);
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 700;
       padding: 16px 24px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 5px 5px 0 var(--surface-light);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-digital-paper:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--accent-gold);
+      background: #000000;
+    }
+
+    .btn-digital-paper .spec {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      border-left: 1px solid rgba(255, 247, 244, 0.28);
+      padding-left: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Botón derecho: CONTACTO */
+    .btn-contacto {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-light);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 15px 22px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-contacto:hover {
+      background: var(--accent-gold);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Bloque editorial ligero para diseño de e-books */
+    .services-strip {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface-light);
+      border: 2px solid var(--ink);
+      padding: 20px;
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--bg-scarlet);
+      margin-bottom: 8px;
+    }
+
+    .service-title {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Sección de contacto al final */
+    .contact-box {
+      margin-top: 40px;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      background: rgba(255, 247, 244, 0.92);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,251 +201,66 @@
       flex-wrap: wrap;
     }
 
-    .logo {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      white-space: nowrap;
+    .contact-box p {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
     }
 
-    .search-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1 1 380px;
-      max-width: 680px;
-    }
-
-    .pill-input {
-      flex: 1 1 200px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 8px 16px;
-      background: rgba(255, 255, 255, 0.85);
-      font-size: 0.875rem;
-    }
-
-    .pill-input input {
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 100%;
-    }
-
-    .pill-input input::placeholder {
-      color: #333333;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .social-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
-      background: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .newsletter-btn {
-      background: var(--accent);
-      color: var(--top-bg);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 9px 18px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Barra de navegación negra */
-    .nav-bar {
-      background: var(--nav-bg);
-      color: #ffffff;
-    }
-
-    .nav-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-inner::-webkit-scrollbar {
-      display: none;
-    }
-
-    .menu-toggle {
-      background: none;
-      border: none;
-      color: var(--top-bg);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 0;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-item {
-      white-space: nowrap;
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 14px 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-
-    .nav-link:hover {
-      color: var(--top-bg);
-    }
-
-    /* Franja inferior en tono frío (índigo eléctrico + acento menta) */
-    .hero-strip {
-      background: var(--banner-bg);
-      height: 96px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-strip::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 6%;
-      width: 140px;
-      height: 100%;
-      background: var(--banner-cut);
-      transform: skewX(38deg);
-    }
-
-    /* Panel desplegable */
-    .drawer {
-      display: none;
-      background: var(--surface);
-      border-bottom: 2px solid var(--nav-bg);
-      padding: 16px 24px;
-    }
-
-    .drawer.open {
-      display: block;
-    }
-
-    .drawer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      font-weight: 600;
+    @media (max-width: 640px) {
+      .btn-digital-paper .spec {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="brand-title">E-LIBRO.ORG</h1>
+      <span class="brand-tag">Diseño de e-books</span>
+    </header>
 
-  <header>
-    <div class="top-wrapper">
-      <div class="top-bar">
-        <a href="#" class="logo">E-LIBRO.ORG</a>
+    <main>
+      <div class="hero-bar">
+        <a href="#servicios" class="btn-digital-paper">
+          <span>Llevamos tus palabras al papel digital</span>
+          <span class="spec">EPUB · MOBI · PDF</span>
+        </a>
 
-        <form class="search-group" role="search" onsubmit="event.preventDefault();">
-          <label class="pill-input">
-            <span aria-hidden="true">🔍</span>
-            <input type="search" placeholder="Buscar e-books en el catálogo" aria-label="Buscar e-books en el catálogo" />
-          </label>
-
-          <label class="pill-input">
-            <span aria-hidden="true">⚡</span>
-            <input type="search" placeholder="Buscar fragmentos o hipertextos" aria-label="Buscar fragmentos o hipertextos" />
-          </label>
-        </form>
-
-        <div class="top-actions">
-          <a href="#" class="social-btn" aria-label="X">X</a>
-          <a href="#" class="social-btn" aria-label="Instagram">ig</a>
-          <a href="#" class="social-btn" aria-label="YouTube">yt</a>
-          <a href="#" class="social-btn" aria-label="RSS">rss</a>
-          <button type="button" class="newsletter-btn">✉ Boletín Digital</button>
-        </div>
+        <a href="#contacto" class="btn-contacto">
+          <span>CONTACTO</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-    </div>
 
-    <nav class="nav-bar" aria-label="Navegación principal">
-      <div class="nav-inner">
-        <button type="button" class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="megaDrawer">
-          <span aria-hidden="true">☰</span>
-          <span>Índice</span>
-        </button>
+      <section id="servicios" class="services-strip" aria-label="Servicios de diseño de libros electrónicos">
+        <article class="service-card">
+          <div class="service-num">01 / MAQUETACIÓN</div>
+          <h2 class="service-title">EPUB fluido y fijo</h2>
+          <p class="service-desc">Tipografía cuidada, jerarquía clara y lectura limpia en lectores, tabletas y móviles.</p>
+        </article>
 
-        <ul class="nav-list">
-          <li class="nav-item"><a href="#" class="nav-link">Narrativa posmoderna ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Hiperficción y código ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Ciberpunk y especulación ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Teoría crítica y medios ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Poesía electrónica ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Manifiestos y fanzines ⌄</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Archivo abierto ⌄</a></li>
-        </ul>
-      </div>
-    </nav>
+        <article class="service-card">
+          <div class="service-num">02 / PORTADAS</div>
+          <h2 class="service-title">Cubiertas con identidad</h2>
+          <p class="service-desc">Diseño visual pensado para destacar en miniatura y en catálogos digitales.</p>
+        </article>
 
-    <div class="drawer" id="megaDrawer">
-      <div class="drawer-inner">
-        <a href="#">Lanzamientos EPUB / PDF</a>
-        <a href="#">Ediciones experimentales</a>
-        <a href="#">Autores contemporáneos</a>
-        <a href="#">Lectura libre (Creative Commons)</a>
-        <a href="#">Sobre E-LIBRO.ORG</a>
-      </div>
-    </div>
-  </header>
+        <article class="service-card">
+          <div class="service-num">03 / EDICIÓN</div>
+          <h2 class="service-title">Notas, índices y enlaces</h2>
+          <p class="service-desc">Tablas de contenido navegables, notas al pie precisas y revisión de estructura.</p>
+        </article>
+      </section>
 
-  <main>
-    <section class="hero-strip" aria-label="Banner destacado"></section>
-  </main>
-
-  <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const drawer = document.getElementById("megaDrawer");
-
-    menuBtn.addEventListener("click", () => {
-      const isOpen = drawer.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-  </script>
+      <section id="contacto" class="contact-box" aria-label="Contacto">
+        <p><strong>CONTACTO //</strong> hola@e-libro.org — Cuéntanos sobre tu manuscrito o catálogo.</p>
+        <a href="mailto:hola@e-libro.org" class="btn-contacto">ESCRIBIR AHORA</a>
+      </section>
+    </main>
+  </div>
 </body>
+
 
 
 
