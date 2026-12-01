@@ -24,6 +24,7 @@
     :root {
       --bg: #ffffff;
       --paper: #f7f8f7;
+      --grid-line: rgba(20, 23, 21, 0.045); /* Cuadrícula suave tipo hoja de trabajo */
       --ink: #141715;
       --muted: #525b56;
       --green: #149443;
@@ -144,6 +145,17 @@
       border-bottom: 1px solid var(--line);
     }
 
+    /* Dosis ligera de cuadrícula tipo hoja editorial en una sección */
+    .paper-grid {
+      background-color: #fcfdfb;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -198,6 +210,7 @@
 
     .book {
       border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -307,7 +320,7 @@
     <section aria-label="Géneros">
       <div class="sec-head">
         <h2>Géneros</h2>
-        <span>Fronteras porosas y lecturas jóvenes</span>
+        <span>Fronteras porosas y lecturas para lectores del siglo 21</span>
       </div>
       <div class="genres">
         <div class="genre">
@@ -316,11 +329,11 @@
         </div>
         <div class="genre">
           <strong>Ciencia ficción y weird</strong>
-          <small>Especulación, ecología, tecnología y lo extraño.</small>
+          <small>Especulación, ecología, tecnología y abstracción.</small>
         </div>
         <div class="genre">
           <strong>Fantasía y romance actual</strong>
-          <small>Narrativa urbana, oscuridad estética y vínculos.</small>
+          <small>Narrativa urbana, experimentación estética y vínculos.</small>
         </div>
         <div class="genre">
           <strong>Hipertexto y visual</strong>
@@ -329,7 +342,7 @@
       </div>
     </section>
 
-    <section id="catalogo" aria-label="Catálogo">
+    <section id="catalogo" class="paper-grid" aria-label="Catálogo">
       <div class="sec-head">
         <h2>Catálogo / Muestra</h2>
         <span>Cada ficha muestra cómo se resolvió el libro</span>
