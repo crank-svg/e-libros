@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -31,6 +32,7 @@
       --surface: #101311;
       --surface-2: #151916;
       --grid-line: rgba(20, 148, 67, 0.08);
+      --brand-grid: rgba(244, 247, 245, 0.14);
       --ink: #f4f7f5;
       --muted: #9aa69f;
       --green: #149443;
@@ -90,10 +92,18 @@
       flex-wrap: wrap;
     }
 
+    /* Cuadrícula tipo hoja solo donde descansa el título de marca */
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(to right, var(--brand-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--brand-grid) 1px, transparent 1px);
+      background-size: 12px 12px;
       font-family: var(--display);
       font-size: 1.25rem;
       font-weight: 800;
