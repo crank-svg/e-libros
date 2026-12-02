@@ -135,13 +135,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .brand::after {
-        animation: none;
-        display: none;
-      }
-    }
-
     .brand img {
       width: 28px;
       height: 28px;
@@ -195,6 +188,8 @@
 
     /* Portada con retícula técnica */
     .hero {
+      position: relative;
+      overflow: hidden;
       margin-top: 20px;
       border: 1px solid var(--line);
       background-color: var(--surface);
@@ -207,6 +202,44 @@
       grid-template-columns: 1.5fr 1fr;
       gap: 24px;
       align-items: end;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(29, 185, 84, 0.14) 50%,
+        transparent 62%
+      );
+      transform: translateX(-120%);
+      animation: hero-scan 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes hero-scan {
+      0%, 72% {
+        transform: translateX(-120%);
+      }
+      100% {
+        transform: translateX(120%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand::after,
+      .hero::after {
+        animation: none;
+        display: none;
+      }
     }
 
     .hero-kicker {
