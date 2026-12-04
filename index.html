@@ -191,21 +191,23 @@
       color: #ffffff;
     }
 
-    .btn-white-fill-black-border {
-  background-color: #ffffff;
-  border: 1.5px solid #000000;
+   .btn-green-outlined-text {
+  background-color: var(--green);
+  border-color: var(--green);
   color: #ffffff;
 }
 
-.btn-white-fill-black-border:hover {
-  background-color: #f4f7f5;
-  border-color: #000000;
+.btn-green-outlined-text:hover {
+  background-color: var(--green-bright);
+  border-color: var(--green-bright);
 }
 
-.btn-white-fill-black-border .white-label-bg {
-  background-color: #090a09;
+.btn-green-outlined-text .text-black-border {
+  font-family: var(--sans);
+  font-weight: 800;
   color: #ffffff;
-  padding: 2px 6px;
+  -webkit-text-stroke: 1px #000000;
+  paint-order: stroke fill;
 }
 
     /* Portada con retícula técnica */
@@ -669,11 +671,9 @@
         <div class="hero-stat">
           <span>MAQUETACIÓN</span>
           <strong>PDF</strong>
-        </div>
-       <a href="#contacto" class="btn btn-white-fill-black-border">
-  <span class="white-label-bg">Atención individualizada</span>
+       <a href="#contacto" class="btn btn-green-outlined-text">
+  <span class="text-black-border">Atención individualizada</span>
 </a>
-      </div>
     </div>
 
     <section aria-label="Géneros">
