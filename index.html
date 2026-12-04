@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<style>
+  <style>
     :root {
       --bg: #090a09;
       --surface: #101311;
@@ -165,6 +165,7 @@
       letter-spacing: 0.04em;
       font-size: 0.76rem;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -420,10 +421,17 @@
     }
 
     .book-preview {
+      position: relative;
       border: 1px solid var(--line);
       background: #0c0e0d;
       overflow: hidden;
       aspect-ratio: 3 / 4;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+
+    .book-preview:hover {
+      border-color: var(--green-bright);
     }
 
     .book-preview img {
@@ -431,6 +439,28 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .book-preview::after {
+      content: "AMPLIAR";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      padding: 3px 6px;
+      background: rgba(9, 10, 9, 0.88);
+      border: 1px solid var(--line);
+      color: var(--green-bright);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .book-preview:hover::after {
+      opacity: 1;
     }
 
     .book-meta {
@@ -441,6 +471,49 @@
       color: var(--ink);
       border-left: 1px solid var(--line);
       padding-left: 16px;
+    }
+
+    /* Lightbox de vista previa */
+    dialog#preview-dialog {
+      margin: auto;
+      max-width: min(92vw, 760px);
+      max-height: 92vh;
+      padding: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--green);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog#preview-dialog::backdrop {
+      background: rgba(4, 6, 5, 0.84);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-caption {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    dialog#preview-dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--line);
     }
 
     /* Servicios */
@@ -527,7 +600,7 @@
       }
     }
   </style>
-  
+
   <!-- JSON-LD útil para indexación y datos estructurados de catálogo/taller -->
   <script type="application/ld+json">
     {
@@ -622,7 +695,7 @@
             <h3><em>Bitácora de un servidor nocturno</em></h3>
             <p>Fragmentos breves, mensajes de texto y notas al pie hipervinculadas.</p>
           </div>
-          <div class="book-preview">
+          <div class="book-preview" role="button" tabindex="0" aria-label="Ampliar muestra de Bitácora de un servidor nocturno">
             <img src="https://e-libro.org/images/Bitacora.jpg" alt="Muestra interior de Bitácora de un servidor nocturno" />
           </div>
           <div class="book-meta">EPUB fluido · Tipografía mono + serif</div>
@@ -635,7 +708,7 @@
             <h3><em>Atlas de ciudades sin señal de Internet</em></h3>
             <p>Relatos breves con mapas vectoriales y capítulos independientes.</p>
           </div>
-          <div class="book-preview">
+          <div class="book-preview" role="button" tabindex="0" aria-label="Ampliar muestra de Atlas de ciudades sin señal de Internet">
             <img src="https://e-libro.org/images/Atlas.jpg" alt="Muestra interior de Atlas de ciudades sin señal con mapa vectorial" />
           </div>
           <div class="book-meta">EPUB + PDF · Índice dinámico</div>
@@ -648,7 +721,7 @@
             <h3><em>Versos en margen izquierdo</em></h3>
             <p>Composición cuidada para evitar cortes de verso en pantallas pequeñas.</p>
           </div>
-          <div class="book-preview">
+          <div class="book-preview" role="button" tabindex="0" aria-label="Ampliar muestra de Versos en margen izquierdo">
             <img src="https://e-libro.org/images/Versos.jpg" alt="Muestra interior de Versos en margen izquierdo" />
           </div>
           <div class="book-meta">Maquetación individualizada · Cubierta digital</div>
@@ -694,7 +767,47 @@
     <div><strong>E-LIBRO.ORG</strong> — Literatura y diseño editorial electrónicos</div>
     <div>Contacto: <a class="contact-mail" href="mailto:hola@e-libro.org">hola@e-libro.org</a></div>
   </footer>
+
+  <dialog id="preview-dialog" aria-label="Vista ampliada de página">
+    <div class="dialog-bar">
+      <span class="dialog-caption" id="preview-dialog-caption">Vista de maquetación</span>
+      <button type="button" class="btn btn-green" id="close-preview">Cerrar [ESC]</button>
+    </div>
+    <img id="preview-dialog-img" src="" alt="" />
+  </dialog>
+
+  <script>
+    const previewDialog = document.getElementById('preview-dialog');
+    const previewImg = document.getElementById('preview-dialog-img');
+    const previewCaption = document.getElementById('preview-dialog-caption');
+    const closePreviewBtn = document.getElementById('close-preview');
+
+    function openPreview(container) {
+      const img = container.querySelector('img');
+      if (!img) return;
+      previewImg.src = img.currentSrc || img.src;
+      previewImg.alt = img.alt;
+      previewCaption.textContent = img.alt || 'Vista de maquetación';
+      previewDialog.showModal();
+    }
+
+    document.querySelectorAll('.book-preview').forEach((box) => {
+      box.addEventListener('click', () => openPreview(box));
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPreview(box);
+        }
+      });
+    });
+
+    closePreviewBtn.addEventListener('click', () => previewDialog.close());
+    previewDialog.addEventListener('click', (e) => {
+      if (e.target === previewDialog) previewDialog.close();
+    });
+  </script>
 </body>
+
 
 
   
